@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MADI | Termos personalizados</title>
+
+  <style>
+    :root {
+      --color-principal: #263b35;
+      --color-secundario: #B2BFA0;
+      --color-acento: #007FFF;
+      --color-fondo: #ffe5ec;
+      --color-texto: #45322E;
+      --color-blanco: #F5F5DC;
+      --fuente-principal: Arial, Helvetica, sans-serif;
+      --ancho-contenido: 1180px;
+      --radio: 18px;
+      --sombra: 0 8px 28px rgba(0, 0, 0, .08);
+    }
+    .logo img {
+      height: 65px;
+      width: auto;
+      display: block;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--color-fondo);
+      color: var(--color-texto);
+      font-family: var(--fuente-principal);
+      line-height: 1.6;
+    }
+    img, video { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .contenedor { width: min(92%, var(--ancho-contenido)); margin: auto; }
+    .boton {
+      display: inline-block; padding: 12px 22px; border-radius: 999px;
+      background: var(--color-principal); color: var(--color-blanco);
+      font-weight: 700; transition: .2s;
+    }
+    .boton:hover { opacity: .85; transform: translateY(-2px); }
+    .etiqueta {
+      color: var(--color-acento); font-size: .8rem; font-weight: 800;
+      letter-spacing: .13em; text-transform: uppercase;
+    }
+    h1, h2, h3 { line-height: 1.15; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 8px 0 16px; }
+    .seccion { padding: 76px 0; }
+    .encabezado-seccion { max-width: 650px; margin-bottom: 32px; }
+
+    /* Encabezado y navegación */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(250, 249, 246, .95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e9e7e1;
+    }
+    .barra { min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px; }
+    .logo { font-size: 1.35rem; font-weight: 900; color: var(--color-principal); }
+    nav { display: flex; flex-wrap: wrap; gap: 22px; font-size: .95rem; }
+    nav a:hover { color: var(--color-acento); }
+
+    /* Portada */
+    .portada {
+      min-height: 570px; display: grid; align-items: center;
+      background:
+        linear-gradient(90deg, rgba(20,32,28,.78), rgba(20,32,28,.12)),
+        url("./paredtermos.jpeg")
+        center/cover;
+      color: white;
+    }
+    .portada-contenido { max-width: 620px; padding: 90px 0; }
+    .portada h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); margin: 12px 0; }
+    .portada p { max-width: 520px; font-size: 1.1rem; }
+
+    /* Productos */
+    .rejilla-productos {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .producto {
+      background: var(--color-blanco); border-radius: var(--radio);
+      overflow: hidden; box-shadow: var(--sombra);
+    }
+    .producto img { width: 100%; height: 270px; object-fit: cover; }
+    .producto-info { padding: 20px; }
+    .producto-info h3 { margin: 0 0 6px; }
+    .precio { color: var(--color-principal); font-size: 1.2rem; font-weight: 800; }
+
+    /* Personalización */
+    .dos-columnas {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center;
+    }
+    .imagen-redondeada { width: 100%; border-radius: var(--radio); object-fit: cover; }
+    .pasos { padding-left: 20px; }
+    .pasos li { margin: 12px 0; }
+
+    /* Video */
+    .video-marco {
+      overflow: hidden; border-radius: var(--radio); background: #111;
+      box-shadow: var(--sombra);
+    }
+    .video-marco video { width: 100%; max-height: 600px; }
+
+    /* Características */
+    .tabla-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: var(--radio); overflow: hidden; }
+    th, td { padding: 16px; text-align: left; border-bottom: 1px solid #ecebe7; }
+    th { background: var(--color-principal); color: white; }
+
+    /* Opiniones */
+    .rejilla-opiniones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .opinion { background: var(--color-secundario); padding: 24px; border-radius: var(--radio); }
+    .estrellas { color: #b9783e; letter-spacing: 3px; }
+
+    /* Contacto y pie */
+    .contacto {
+      background: var(--color-secundario); border-radius: var(--radio);
+      padding: 36px;
+    }
+    footer { background: var(--color-principal); color: white; padding: 38px 0; }
+    .pie { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+    /* Adaptación a celulares */
+    @media (max-width: 800px) {
+      .rejilla-productos, .rejilla-opiniones { grid-template-columns: repeat(2, 1fr); }
+      .dos-columnas { grid-template-columns: 1fr; }
+      .barra { align-items: flex-start; flex-direction: column; padding: 16px 0; gap: 12px; }
+      nav { gap: 12px; }
+    }
+    @media (max-width: 540px) {
+      .rejilla-productos, .rejilla-opiniones { grid-template-columns: 1fr; }
+      .portada { min-height: 500px; }
+      .seccion { padding: 54px 0; }
+      .contacto { padding: 24px; }
+    }
+  </style>
+</head>
+
+<body>
+  
+  <header>
+    <div class="contenedor barra">
+      <a class="logo" href="#inicio">
+        <img src="MADILOGO.png" alt="MADI">
+      </a>
+
+      <nav>
+        <a href="#productos">Productos</a>
+        <a href="#personaliza">Personaliza</a>
+        <a href="#caracteristicas">Características</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada" id="inicio">
+      <div class="contenedor portada-contenido">
+        <span class="etiqueta">MADI, hidratación a tu estilo</span>
+        <h1>Un solo termo, infinitas posibilidades.</h1>
+        <p>Termos reutilizables que puedes personalizar para acompañarte todos los días.</p>
+        <a class="boton" href="#productos">Ver catálogo</a>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="productos">
+      <div class="encabezado-seccion">
+        <span class="etiqueta">Nuestro catálogo</span>
+        <h2>Encuentra tu próximo termo</h2>
+        <p>Elige el tamaño, color y estilo que mejor vaya contigo.</p>
+      </div>
+      <div class="rejilla-productos">
+        <article class="producto">
+          <img src="paredtermos.jpeg" alt="Termo clásico">
+          <div class="producto-info">
+            <h3>Termo clásico</h3>
+            <p>una opción que nunca falla.</p>
+            <p class="precio">$350 MXN</p>
+          </div>
+        </article>
+        <article class="producto">
+          <img src="termonombre.jpeg" alt="Termo con nombre">
+          <div class="producto-info">
+            <h3>Termo personalizado con texto</h3>
+            <p>El recuerdo perfecto de tu fiesta, o para esa persona especial.</p>
+            <p class="precio">$420 MXN</p>
+          </div>
+        </article>
+        <article class="producto">
+          <img src="rosa.jpeg" alt="Botella temática">
+          <div class="producto-info">
+            <h3>Botella San Valentín</h3>
+            <p>No tienes un regalo para este 14 de Febrero, un termo decorado para cada cita fuera de casa.</p>
+            <p class="precio">$290 MXN</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion" id="personaliza" style="background: var(--color-secundario);">
+      <div class="contenedor dos-columnas">
+        <div>
+          <img class="imagen-redondeada" src="https://images.unsplash.com/photo-1514228742587-6b1558fcae93?auto=format&fit=crop&w=1000&q=85" alt="Termo personalizado">
+        </div>
+        <div>
+          <span class="etiqueta">Hazlo tuyo</span>
+          <h2>Personaliza cada detalle</h2>
+          <p>Agrega un nombre, una frase, un diseño o los colores que más te gusten.</p>
+          <ol class="pasos">
+            <li>Selecciona el modelo y el color.</li>
+            <li>Envíanos tu idea o diseño.</li>
+            <li>Revisa la propuesta y confirma tu pedido.</li>
+          </ol>
+          <a class="boton" href="#contacto">Solicitar personalización</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion contenedor">
+      <div class="encabezado-seccion">
+        <span class="etiqueta">Conoce la marca</span>
+        <h2>Diseñados para acompañarte</h2>
+        <p>Agrega aquí un video que muestre los productos, colores o proceso de personalización.</p>
+      </div>
+      <div class="video-marco">
+        <video controls poster="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1400&q=85">
+          <source src="PublicidadTermos.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="caracteristicas">
+      <div class="encabezado-seccion">
+        <span class="etiqueta">Detalles del producto</span>
+        <h2>Características</h2>
+        <p>Compara las opciones antes de elegir tu termo.</p>
+      </div>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th>Modelo</th><th>Capacidad</th><th>Material</th><th>Personalizable</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Termo clásico</td><td>600 ml</td><td>Acero inoxidable</td><td>Sí</td></tr>
+            <tr><td>Termo urbano</td><td>900 ml</td><td>Acero inoxidable</td><td>Sí</td></tr>
+            <tr><td>Botella deportiva</td><td>750 ml</td><td>Plástico reutilizable</td><td>Sí</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="seccion" id="opiniones" style="background: var(--color-secundario);">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <span class="etiqueta">Experiencias</span>
+          <h2>Lo que dicen nuestros clientes</h2>
+        </div>
+        <div class="rejilla-opiniones">
+          <article class="opinion">
+            <div class="estrellas">★★★★★</div>
+            <p>“Me encantó el resultado y la calidad del termo.”</p>
+            <strong>Anonimo</strong>
+          </article>
+          <article class="opinion">
+            <div class="estrellas">★★★★★</div>
+            <p>“El diseño quedó justo como lo había imaginado.”</p>
+            <strong>Anonimo</strong>
+          </article>
+          <article class="opinion">
+            <div class="estrellas">★★★★★</div>
+            <p>“Buena atención y muchas opciones para elegir.”</p>
+            <strong>Anonimo</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="contacto">
+      <div class="contacto">
+        <span class="etiqueta">Estamos para ayudarte</span>
+        <h2>¿Listo para crear tu termo?</h2>
+        <p>Escríbenos para consultar modelos, precios y opciones de personalización.</p>
+        <p>
+          <a class="boton" href="https://wa.me/9998260239">WhatsApp</a>
+          <a class="boton" href="https://www.instagram.com/TUUSUARIO/">Instagram</a>
+        </p>
+        <p>Correo: <a href="mailto:correo@MADI.com">correo@MADI.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor pie">
+      <div>
+        <strong>MADI</strong>
+        <p>Termos reutilizables y personalizados.</p>
+      </div>
+      <div>
+        <p>© 2026 MADI.</p>
+        <p><a href="#inicio">Volver al inicio ↑</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
